@@ -16,10 +16,26 @@ const CAMERA_PRESETS = {
 };
 
 const THEMES = {
+  minimalLight: { name: 'Minimal Light', bg: '#000000', pianoWhite: '#e5e5e5', pianoBlack: '#262626', fallingNotes: '#ffffff', envParticles: '#737373', hitParticles: '#ffffff', rainbowKeys: false },
+  classicWood: { name: 'Classic Acoustic', bg: '#120d08', pianoWhite: '#fdfbf7', pianoBlack: '#2c1e12', fallingNotes: '#e69533', envParticles: '#d9a05b', hitParticles: '#f5c277', rainbowKeys: false },
+  midnightSlate: { name: 'Midnight Slate', bg: '#0f172a', pianoWhite: '#cbd5e1', pianoBlack: '#1e293b', fallingNotes: '#38bdf8', envParticles: '#94a3b8', hitParticles: '#38bdf8', rainbowKeys: false },
   synthwave: { name: 'Synthwave', bg: '#0a0112', pianoWhite: '#cccccc', pianoBlack: '#111111', fallingNotes: '#ff007f', envParticles: '#00d2d3', hitParticles: '#00ffff', rainbowKeys: false },
   cyberpunk: { name: 'Cyberpunk', bg: '#050b14', pianoWhite: '#feca57', pianoBlack: '#0f2027', fallingNotes: '#ff9f43', envParticles: '#ff6b6b', hitParticles: '#feca57', rainbowKeys: false },
   emerald: { name: 'Neon Forest', bg: '#011612', pianoWhite: '#cccccc', pianoBlack: '#00291d', fallingNotes: '#1dd1a1', envParticles: '#54a0ff', hitParticles: '#10ac84', rainbowKeys: false },
-  monochrome: { name: 'Minimal Light', bg: '#000000', pianoWhite: '#cccccc', pianoBlack: '#111111', fallingNotes: '#ffffff', envParticles: '#888888', hitParticles: '#ffffff', rainbowKeys: false }
+  nebula: { name: 'Deep Nebula', bg: '#080214', pianoWhite: '#e2e8f0', pianoBlack: '#1a103c', fallingNotes: '#c084fc', envParticles: '#f472b6', hitParticles: '#e879f9', rainbowKeys: false },
+  magma: { name: 'Magma Flare', bg: '#140402', pianoWhite: '#fed7aa', pianoBlack: '#290f07', fallingNotes: '#f97316', envParticles: '#ef4444', hitParticles: '#fb923c', rainbowKeys: false },
+  matrixHologram: { name: 'Hologram Matrix', bg: '#020c05', pianoWhite: '#86efac', pianoBlack: '#052e16', fallingNotes: '#22c55e', envParticles: '#4ade80', hitParticles: '#bbf7d0', rainbowKeys: false },
+  rainbowSpectrum: { name: 'Prismatic Spectrum', bg: '#050505', pianoWhite: '#ffffff', pianoBlack: '#18181b', fallingNotes: '#ffffff', envParticles: '#a1a1aa', hitParticles: '#ffffff', rainbowKeys: true },
+  sunsetDrive: { name: 'Sunset Drive', bg: '#16081a', pianoWhite: '#fbcfe8', pianoBlack: '#3b0764', fallingNotes: '#f43f5e', envParticles: '#fb923c', hitParticles: '#fb7185', rainbowKeys: false },
+  arcticFrost: { name: 'Arctic Frost', bg: '#020617', pianoWhite: '#f8fafc', pianoBlack: '#0f172a', fallingNotes: '#38bdf8', envParticles: '#bae6fd', hitParticles: '#7dd3fc', rainbowKeys: false },
+  cherryBlossom: { name: 'Cherry Blossom', bg: '#1f0c14', pianoWhite: '#fff1f2', pianoBlack: '#4c0519', fallingNotes: '#fb7185', envParticles: '#f472b6', hitParticles: '#fda4af', rainbowKeys: false },
+  goldenHour: { name: 'Golden Hour', bg: '#170f01', pianoWhite: '#fef3c7', pianoBlack: '#451a03', fallingNotes: '#f59e0b', envParticles: '#fbbf24', hitParticles: '#fde68a', rainbowKeys: false },
+  deepAbyss: { name: 'Deep Abyss', bg: '#01060f', pianoWhite: '#e0f2fe', pianoBlack: '#082f49', fallingNotes: '#0ea5e9', envParticles: '#0284c7', hitParticles: '#38bdf8', rainbowKeys: false },
+  toxicWaste: { name: 'Toxic Waste', bg: '#061003', pianoWhite: '#ecfccb', pianoBlack: '#1a2e05', fallingNotes: '#84cc16', envParticles: '#bef264', hitParticles: '#a3e635', rainbowKeys: false },
+  royalAmethyst: { name: 'Royal Amethyst', bg: '#0d021a', pianoWhite: '#f3e8ff', pianoBlack: '#3b0764', fallingNotes: '#a855f7', envParticles: '#d8b4fe', hitParticles: '#c084fc', rainbowKeys: false },
+  solarFlare: { name: 'Solar Flare', bg: '#1a0500', pianoWhite: '#ffedd5', pianoBlack: '#431407', fallingNotes: '#ea580c', envParticles: '#f97316', hitParticles: '#fb923c', rainbowKeys: false },
+  monochromeNoir: { name: 'Monochrome Noir', bg: '#09090b', pianoWhite: '#fafafa', pianoBlack: '#27272a', fallingNotes: '#ffffff', envParticles: '#71717a', hitParticles: '#d4d4d8', rainbowKeys: false },
+  electricLime: { name: 'Electric Lime', bg: '#021008', pianoWhite: '#f0fdf4', pianoBlack: '#052e16', fallingNotes: '#10b981', envParticles: '#34d399', hitParticles: '#6ee7b7', rainbowKeys: false }
 };
 
 const EXPORT_RESOLUTIONS = {
@@ -58,19 +74,33 @@ export default function App() {
   const [camMode, setCamMode] = useState('isometric');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  // Timeline & Duration states
+  const [activeTab, setActiveTab] = useState('general');
+  const [openAccordions, setOpenAccordions] = useState({
+    generalTiming: true,
+    generalBloom: true,
+    themePresets: true,
+    themeColors: true,
+    themeNotes: true,
+    particlesAura: true,
+    particlesHit: true,
+    particlesAdvancedPhysics: false,
+    exportGeneral: true
+  });
+
+  const toggleAccordion = (key) => {
+    setOpenAccordions(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [isSeeking, setIsSeeking] = useState(false);
 
-  // Start menu state
   const [showStartMenu, setShowStartMenu] = useState(true);
   const [pendingMidiBuffer, setPendingMidiBuffer] = useState(null);
   const [pendingMidiName, setPendingMidiName] = useState('');
   const [pendingAudioUrl, setPendingAudioUrl] = useState(null);
   const [pendingAudioName, setPendingAudioName] = useState('');
 
-  // Recorder states
   const [isRecording, setIsRecording] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
   const [isExportPanelOpen, setIsExportPanelOpen] = useState(false);
@@ -96,12 +126,12 @@ export default function App() {
   }, [isSynthMuted]);
 
   const [settings, setSettings] = useState({
-    bg: '#0a0112',
-    pianoWhite: '#cccccc', 
-    pianoBlack: '#111111',
-    fallingNotes: '#ff0000',
-    envParticles: '#00d2d3',
-    hitParticles: '#00ffff',
+    bg: '#000000',
+    pianoWhite: '#e5e5e5', 
+    pianoBlack: '#262626',
+    fallingNotes: '#ffffff',
+    envParticles: '#737373',
+    hitParticles: '#ffffff',
     rainbowKeys: false,
     useNoteColorForParticles: false,
     matchKeyFlashToFallingNote: false,
@@ -155,8 +185,6 @@ export default function App() {
     if (audioPlayerRef.current) {
       audioPlayerRef.current.dispose();
     }
-
-    const audioOffsetSec = configRef.current.audioOffsetMs / 1000.0;
 
     const player = new Tone.Player({
       url: objectUrl,
@@ -507,16 +535,16 @@ export default function App() {
 
         if (style === 'fountain') {
           pool.pos[pIdx] = key.xPos + (Math.random() - 0.5) * 0.3;
-          pool.pos[pIdx + 1] = 0.4;
-          pool.pos[pIdx + 2] = (Math.random() - 0.5) * 0.5;
+          pool.pos[pIdx + 1] = 0.2;
+          pool.pos[pIdx + 2] = hitAlignmentOffset + (Math.random() - 0.5) * 0.5;
 
           pool.vel[pIdx] = (Math.random() - 0.5) * 0.1 * speed;
           pool.vel[pIdx + 1] = (Math.random() * 0.8 + 0.5) * speed * 2.0;
           pool.vel[pIdx + 2] = (Math.random() - 0.5) * 0.1 * speed;
         } else if (style === 'sparkle') {
           pool.pos[pIdx] = key.xPos + (Math.random() - 0.5) * cfg.burstRadius * 2.0;
-          pool.pos[pIdx + 1] = 0.4 + Math.random() * 1.5;
-          pool.pos[pIdx + 2] = (Math.random() - 0.5) * cfg.burstRadius * 2.0;
+          pool.pos[pIdx + 1] = 0.2 + Math.random() * 1.5;
+          pool.pos[pIdx + 2] = hitAlignmentOffset + (Math.random() - 0.5) * cfg.burstRadius * 2.0;
 
           pool.vel[pIdx] = (Math.random() - 0.5) * 0.02;
           pool.vel[pIdx + 1] = (Math.random() - 0.5) * 0.02;
@@ -525,16 +553,16 @@ export default function App() {
           const angle = (i / count) * Math.PI * 2;
 
           pool.pos[pIdx] = key.xPos;
-          pool.pos[pIdx + 1] = 0.4;
-          pool.pos[pIdx + 2] = 0;
+          pool.pos[pIdx + 1] = 0.2;
+          pool.pos[pIdx + 2] = hitAlignmentOffset;
 
           pool.vel[pIdx] = Math.cos(angle) * speed * 1.5;
           pool.vel[pIdx + 1] = 0.02;
           pool.vel[pIdx + 2] = Math.sin(angle) * speed * 1.5;
         } else if (style === 'flame') {
           pool.pos[pIdx] = key.xPos + (Math.random() - 0.5) * 0.2;
-          pool.pos[pIdx + 1] = 0.4;
-          pool.pos[pIdx + 2] = (Math.random() - 0.5) * 0.2;
+          pool.pos[pIdx + 1] = 0.2;
+          pool.pos[pIdx + 2] = hitAlignmentOffset + (Math.random() - 0.5) * 0.2;
 
           pool.vel[pIdx] = (Math.random() - 0.5) * 0.05;
           pool.vel[pIdx + 1] = (Math.random() * 0.4 + 0.2) * speed;
@@ -545,8 +573,8 @@ export default function App() {
           const offsetDist = Math.random() * radius;
 
           pool.pos[pIdx] = key.xPos + Math.cos(angle) * offsetDist;
-          pool.pos[pIdx + 1] = 0.4 + (Math.random() - 0.5) * 0.1;
-          pool.pos[pIdx + 2] = Math.sin(angle) * offsetDist * 1.5;
+          pool.pos[pIdx + 1] = 0.2 + (Math.random() - 0.5) * 0.1;
+          pool.pos[pIdx + 2] = hitAlignmentOffset + Math.sin(angle) * offsetDist * 1.5;
 
           pool.vel[pIdx] = Math.cos(angle) * speed;
           pool.vel[pIdx + 1] = Math.random() * speed + 0.1;
@@ -1011,8 +1039,8 @@ export default function App() {
         * { box-sizing: border-box; }
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
         
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(-6px) scale(0.98); }
@@ -1022,41 +1050,82 @@ export default function App() {
           from { opacity: 0; transform: translateY(12px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes fadeInUpCentered {
+          from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+          to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes accordionIn {
+          from { opacity: 0; transform: translateY(-6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
         @keyframes pulseGlow {
           0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.35); }
           70% { box-shadow: 0 0 0 8px rgba(255, 71, 87, 0); }
           100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
         }
         .glass-panel {
-          background: rgba(12, 10, 18, 0.62);
-          backdrop-filter: blur(24px) saturate(140%);
-          -webkit-backdrop-filter: blur(24px) saturate(140%);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+          background: rgba(14, 11, 22, 0.68);
+          backdrop-filter: blur(28px) saturate(150%);
+          -webkit-backdrop-filter: blur(28px) saturate(150%);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+          transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .glass-button {
           background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.12);
           color: rgba(255, 255, 255, 0.92);
-          transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+          transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                      color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                      transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
           letter-spacing: 0.01em;
+          will-change: transform;
         }
         .glass-button:hover {
-          background: rgba(255, 255, 255, 0.12);
-          border-color: rgba(255, 255, 255, 0.18);
-          transform: translateY(-1px);
+          background: rgba(255, 255, 255, 0.14);
+          border-color: rgba(255, 255, 255, 0.24);
+          transform: translateY(-1px) scale(1.02);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+        }
+        .glass-button:active {
+          transform: translateY(0) scale(0.95);
+          transition-duration: 0.09s;
         }
         .glass-button.active {
-          background: rgba(255, 255, 255, 0.14);
-          border-color: rgba(255, 255, 255, 0.22);
+          background: rgba(167, 139, 250, 0.22);
+          border-color: rgba(167, 139, 250, 0.5);
+          color: #ffffff;
         }
-        .section-label {
-          font-size: 10px;
+        .section-header-btn {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: rgba(167, 139, 250, 0.08);
+          border: 1px solid rgba(167, 139, 250, 0.3);
+          padding: 8px 10px;
+          border-radius: 8px;
+          color: #ffffff;
+          font-size: 11.5px;
           font-weight: 600;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.38);
-          margin: 0 0 10px 0;
+          cursor: pointer;
+          transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                      transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+          text-shadow: 0 0 8px rgba(167, 139, 250, 0.6);
+          box-shadow: 0 0 10px rgba(167, 139, 250, 0.25), inset 0 0 6px rgba(167, 139, 250, 0.15);
+          will-change: transform;
+        }
+        .section-header-btn:hover {
+          background: rgba(167, 139, 250, 0.16);
+          box-shadow: 0 0 14px rgba(167, 139, 250, 0.45), inset 0 0 8px rgba(167, 139, 250, 0.25);
+          transform: translateY(-1px);
+        }
+        .section-header-btn:active {
+          transform: scale(0.98);
+          transition-duration: 0.09s;
         }
         .control-row {
           display: flex;
@@ -1074,6 +1143,10 @@ export default function App() {
           border-radius: 2px;
           outline: none;
           cursor: pointer;
+          transition: background 0.2s ease;
+        }
+        .control-row input[type="range"]:hover {
+          background: rgba(255, 255, 255, 0.16);
         }
         .control-row input[type="range"]::-webkit-slider-thumb {
           -webkit-appearance: none;
@@ -1082,6 +1155,28 @@ export default function App() {
           border-radius: 50%;
           background: #fff;
           cursor: pointer;
+          transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+          box-shadow: 0 0 0 0 rgba(167, 139, 250, 0);
+        }
+        .control-row input[type="range"]:hover::-webkit-slider-thumb {
+          transform: scale(1.25);
+          box-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+        }
+        .control-row input[type="range"]:active::-webkit-slider-thumb {
+          transform: scale(1.45);
+        }
+        .control-row input[type="range"]::-moz-range-thumb {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: #fff;
+          border: none;
+          cursor: pointer;
+          transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+        }
+        .control-row input[type="range"]:hover::-moz-range-thumb {
+          transform: scale(1.25);
+          box-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
         }
         .control-row select {
           width: 100%;
@@ -1093,6 +1188,11 @@ export default function App() {
           outline: none;
           cursor: pointer;
           font-size: 11.5px;
+          transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .control-row select:hover {
+          background: rgba(0, 0, 0, 0.5);
+          border-color: rgba(255, 255, 255, 0.22);
         }
         .color-row {
           display: flex;
@@ -1102,6 +1202,11 @@ export default function App() {
           padding: 7px 10px;
           border-radius: 8px;
           border: 1px solid rgba(255, 255, 255, 0.04);
+          transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .color-row:hover {
+          background: rgba(255, 255, 255, 0.06);
+          border-color: rgba(255, 255, 255, 0.1);
         }
         .color-row input[type="color"] {
           background: none;
@@ -1111,6 +1216,10 @@ export default function App() {
           cursor: pointer;
           border-radius: 6px;
           padding: 0;
+          transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .color-row input[type="color"]:hover {
+          transform: scale(1.12);
         }
         .check-row {
           display: flex;
@@ -1120,17 +1229,27 @@ export default function App() {
           padding: 5px 2px;
           font-size: 11.5px;
           color: rgba(255, 255, 255, 0.8);
+          transition: color 0.2s ease;
+        }
+        .check-row:hover {
+          color: rgba(255, 255, 255, 1);
         }
         .check-row input[type="checkbox"] {
           accent-color: #a78bfa;
           width: 13px;
           height: 13px;
           cursor: pointer;
+          transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .divider {
-          height: 1px;
-          background: rgba(255, 255, 255, 0.06);
-          margin: 16px 0;
+        .check-row input[type="checkbox"]:hover {
+          transform: scale(1.15);
+        }
+        .settings-panel {
+          transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .icon-btn svg {
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
       `}</style>
 
@@ -1142,7 +1261,8 @@ export default function App() {
           position: 'fixed', inset: 0, zIndex: 5000,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: 'rgba(6, 4, 12, 0.85)',
-          backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)'
+          backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
+          animation: 'fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
         }}>
           <div
             className="glass-panel"
@@ -1230,7 +1350,8 @@ export default function App() {
       <div style={{
         position: 'fixed', top: '18px', left: '18px', zIndex: 1000,
         display: 'flex', gap: '6px', alignItems: 'center', padding: '7px 12px', 
-        borderRadius: '999px', pointerEvents: 'auto'
+        borderRadius: '999px', pointerEvents: 'auto',
+        animation: 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
       }} className="glass-panel">
         <label className="glass-button" style={{ 
           padding: '7px 14px', borderRadius: '999px', fontWeight: 550, fontSize: '12px', 
@@ -1255,18 +1376,16 @@ export default function App() {
       <div style={{
         position: 'fixed', top: '18px', left: '50%', transform: 'translateX(-50%)', zIndex: 1000,
         display: 'flex', gap: '6px', alignItems: 'center', padding: '7px 12px', 
-        borderRadius: '999px', pointerEvents: 'auto'
+        borderRadius: '999px', pointerEvents: 'auto',
+        animation: 'fadeInUpCentered 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both'
       }} className="glass-panel">
-        <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.35)', fontWeight: 600, padding: '0 6px 0 2px', textTransform: 'uppercase' }}>Cam</span>
+        <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.38)', fontWeight: 600, padding: '0 6px 0 2px', letterSpacing: '0.06em' }}>CAM</span>
         {Object.keys(CAMERA_PRESETS).map((key) => (
           <button 
             key={key} 
             onClick={() => changeCamera(key)} 
-            className="glass-button"
+            className={`glass-button ${camMode === key ? 'active' : ''}`}
             style={{ 
-              background: camMode === key ? 'rgba(255, 255, 255, 0.16)' : 'transparent', 
-              borderColor: camMode === key ? 'rgba(255,255,255,0.2)' : 'transparent', 
-              color: camMode === key ? '#fff' : 'rgba(255,255,255,0.55)', 
               padding: '5px 11px', borderRadius: '999px', fontSize: '11px', 
               fontWeight: camMode === key ? 600 : 450, cursor: 'pointer'
             }}
@@ -1280,11 +1399,12 @@ export default function App() {
       <div style={{
         position: 'fixed', top: '18px', right: '18px', zIndex: 1000,
         display: 'flex', gap: '6px', alignItems: 'center', padding: '7px 12px', 
-        borderRadius: '999px', pointerEvents: 'auto'
+        borderRadius: '999px', pointerEvents: 'auto',
+        animation: 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both'
       }} className="glass-panel">
         <button
           onClick={() => setIsSynthMuted(!isSynthMuted)}
-          className="glass-button"
+          className="glass-button icon-btn"
           title={isSynthMuted ? 'Unmute Synth' : 'Mute Synth'}
           style={{
             background: isSynthMuted ? 'rgba(255, 71, 87, 0.15)' : 'rgba(255, 255, 255, 0.06)',
@@ -1319,7 +1439,7 @@ export default function App() {
                   setIsExportPanelOpen((v) => !v);
                 }
               }}
-              className="glass-button"
+              className="glass-button icon-btn"
               title={isRecording ? 'Stop & Export' : 'Export'}
               style={{ 
                 background: isRecording ? 'rgba(255, 71, 87, 0.9)' : 'rgba(255, 255, 255, 0.06)', 
@@ -1350,10 +1470,11 @@ export default function App() {
                 style={{
                   position: 'absolute', top: 'calc(100% + 10px)', right: 0,
                   width: '240px', padding: '14px', borderRadius: '14px', zIndex: 1500,
-                  animation: 'fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1)', textAlign: 'left'
+                  animation: 'fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1)', textAlign: 'left',
+                  transformOrigin: 'top right'
                 }}
               >
-                <div className="section-label" style={{ marginBottom: '12px' }}>Export Settings</div>
+                <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', color: 'rgba(255,255,255,0.45)', marginBottom: '12px' }}>EXPORT SETTINGS</div>
 
                 <div className="control-row" style={{ marginBottom: '10px' }}>
                   <span>Resolution</span>
@@ -1400,8 +1521,13 @@ export default function App() {
                   style={{
                     width: '100%', border: 'none', borderRadius: '9px', padding: '9px',
                     fontSize: '12px', fontWeight: 600, cursor: 'pointer', color: '#0a0a0f',
-                    background: '#ffffff'
+                    background: '#ffffff',
+                    transition: 'transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease'
                   }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px) scale(1.02)'; e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,0,0,0.3)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = 'none'; }}
+                  onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.95)'; }}
+                  onMouseUp={(e) => { e.currentTarget.style.transform = 'translateY(-1px) scale(1.02)'; }}
                 >
                   Start Recording
                 </button>
@@ -1417,59 +1543,74 @@ export default function App() {
         <button
           type="button"
           onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-          className={`glass-button ${isSettingsOpen ? 'active' : ''}`}
+          className={`glass-button icon-btn ${isSettingsOpen ? 'active' : ''}`}
           title="Settings"
           style={{ 
             width: '36px', height: '36px', padding: 0, borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'pointer',
-            background: isSettingsOpen ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.06)'
+            cursor: 'pointer'
           }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+            style={{ transform: isSettingsOpen ? 'rotate(75deg)' : 'rotate(0deg)' }}>
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
       </div>
 
-      {/* Bottom Center — Play/Pause & Interactive Timeline */}
+      {/* Bottom Center — Sleek Minimalist Timeline */}
       {midiData && (
-        <div style={{
-          position: 'fixed', bottom: '20px', left: '50%', transform: 'translateX(-50%)', zIndex: 1000,
-          display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 18px', 
-          borderRadius: '999px', pointerEvents: 'auto', width: '420px', maxWidth: '90vw'
-        }} className="glass-panel">
+        <div 
+          style={{
+            position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 1000,
+            display: 'flex', alignItems: 'center', gap: '14px', padding: '8px 16px 8px 12px', 
+            borderRadius: '999px', pointerEvents: 'auto', width: '380px', maxWidth: '90vw',
+            transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+            background: 'rgba(10, 8, 16, 0.55)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backdropFilter: 'blur(20px) saturate(140%)',
+            WebkitBackdropFilter: 'blur(20px) saturate(140%)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)',
+            animation: 'fadeInUpCentered 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both'
+          }}
+          className="minimal-timeline-bar"
+        >
           <button 
             onClick={togglePlay}
             title={isPlaying ? 'Pause' : 'Play'}
             style={{ 
-              background: isPlaying ? 'rgba(255, 71, 87, 0.9)' : 'rgba(46, 213, 115, 0.9)', 
-              color: '#ffffff', border: 'none',
-              width: '36px', height: '36px', minWidth: '36px', borderRadius: '50%', 
+              background: 'transparent', 
+              color: '#ffffff', 
+              border: 'none',
+              width: '30px', height: '30px', minWidth: '30px', borderRadius: '50%', 
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer',
-              boxShadow: isPlaying ? '0 2px 12px rgba(255,71,87,0.3)' : '0 2px 12px rgba(46,213,115,0.25)',
-              transition: 'all 0.18s ease'
+              opacity: 0.85,
+              transition: 'opacity 0.15s ease, transform 0.15s ease'
             }}
+            onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.transform = 'scale(1.08)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.85'; e.currentTarget.style.transform = 'scale(1)'; }}
+            onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.9)'; }}
+            onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1.08)'; }}
           >
             {isPlaying ? (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                 <rect x="6" y="4" width="4" height="16" rx="1" />
                 <rect x="14" y="4" width="4" height="16" rx="1" />
               </svg>
             ) : (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3" />
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
             )}
           </button>
 
-          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: '4px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', color: 'rgba(255,255,255,0.5)', fontWeight: 550 }}>
-              <span>{formatTime(currentTime)}</span>
-              <span>{formatTime(duration)}</span>
-            </div>
+          <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', fontVariantNumeric: 'tabular-nums', fontWeight: 450, minWidth: '32px' }}>
+            {formatTime(currentTime)}
+          </span>
+
+          <div style={{ display: 'flex', alignItems: 'center', flex: 1, position: 'relative', height: '16px' }}>
             <input
               type="range"
               min="0"
@@ -1483,123 +1624,295 @@ export default function App() {
               onChange={(e) => seekToTime(parseFloat(e.target.value))}
               style={{
                 width: '100%',
-                height: '4px',
+                height: '3px',
                 WebkitAppearance: 'none',
                 appearance: 'none',
-                background: 'rgba(255, 255, 255, 0.15)',
-                borderRadius: '2px',
+                background: 'rgba(255, 255, 255, 0.12)',
+                borderRadius: '1.5px',
                 outline: 'none',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                transition: 'height 0.15s ease'
               }}
             />
           </div>
+
+          <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.3)', fontVariantNumeric: 'tabular-nums', fontWeight: 450, minWidth: '32px', textAlign: 'right' }}>
+            {formatTime(duration)}
+          </span>
         </div>
       )}
 
-      {/* Settings Panel */}
+      {/* Streamlined Tabbed & Accordion Settings Panel */}
       <div style={{
         position: 'fixed', top: '72px', right: '16px', zIndex: 2000,
-        padding: '20px', borderRadius: '16px', color: 'white', width: '320px', 
+        padding: '16px', borderRadius: '18px', color: 'white', width: '330px', 
         maxHeight: 'calc(100vh - 100px)', overflowY: 'auto', 
-        display: isSettingsOpen ? 'block' : 'none', pointerEvents: 'auto'
-      }} className="glass-panel">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-          <h2 style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>Settings</h2>
-          <button onClick={() => setIsSettingsOpen(false)} className="glass-button" style={{ width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', padding: 0, cursor: 'pointer', color: 'rgba(255,255,255,0.6)' }}>✕</button>
+        display: 'flex', flexDirection: 'column', gap: '14px',
+        pointerEvents: isSettingsOpen ? 'auto' : 'none',
+        opacity: isSettingsOpen ? 1 : 0,
+        transform: isSettingsOpen ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.96)',
+        transformOrigin: 'top right'
+      }} className="glass-panel settings-panel">
+        
+        {/* Panel Header */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '4px' }}>
+          <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 600, letterSpacing: '-0.01em' }}>Settings</h2>
+          <button 
+            onClick={() => setIsSettingsOpen(false)} 
+            className="glass-button" 
+            style={{ width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', padding: 0, cursor: 'pointer', color: 'rgba(255,255,255,0.6)' }}
+          >
+            ✕
+          </button>
         </div>
 
-        <div className="section-label">Timing</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '4px' }}>
-          <div className="control-row">
-            <span style={{ display: 'flex', justifyContent: 'space-between' }}>Note Offset <strong>{settings.midiOffsetMs} ms</strong></span>
-            <input type="range" min="-1000" max="1000" step="10" value={settings.midiOffsetMs} onChange={(e) => handleSettingsChange({ midiOffsetMs: parseInt(e.target.value) })} />
-          </div>
-          <div className="control-row">
-            <span style={{ display: 'flex', justifyContent: 'space-between' }}>Audio Offset <strong>{settings.audioOffsetMs} ms</strong></span>
-            <input type="range" min="-2000" max="2000" step="10" value={settings.audioOffsetMs} onChange={(e) => handleSettingsChange({ audioOffsetMs: parseInt(e.target.value) })} />
-          </div>
-        </div>
-
-        <div className="divider" />
-
-        <div className="section-label">Themes</div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '4px' }}>
-          {Object.keys(THEMES).map((key) => (
-            <button key={key} onClick={() => applyPresetTheme(key)} className="glass-button" style={{ padding: '8px', borderRadius: '8px', fontSize: '11px', fontWeight: 550, cursor: 'pointer' }}>{THEMES[key].name}</button>
+        {/* Categories / Tabs Navigation Bar */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '4px', background: 'rgba(0,0,0,0.25)', padding: '3px', borderRadius: '10px' }}>
+          {['general', 'theme', 'particles', 'export'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`glass-button ${activeTab === tab ? 'active' : ''}`}
+              style={{
+                padding: '6px 0', borderRadius: '8px', fontSize: '11px', fontWeight: 550,
+                textAlign: 'center', textTransform: 'capitalize', cursor: 'pointer',
+                background: activeTab === tab ? 'rgba(255, 255, 255, 0.16)' : 'transparent',
+                borderColor: activeTab === tab ? 'rgba(255, 255, 255, 0.25)' : 'transparent',
+                color: activeTab === tab ? '#ffffff' : 'rgba(255, 255, 255, 0.55)'
+              }}
+            >
+              {tab}
+            </button>
           ))}
         </div>
 
-        <div className="divider" />
+        {/* TAB 1: GENERAL */}
+        {activeTab === 'general' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            
+            {/* Accordion: Timing */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('generalTiming')}>
+                <span>Timing & Sync</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.generalTiming ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.generalTiming && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <div className="control-row">
+                    <span style={{ display: 'flex', justifyContent: 'space-between' }}>Note Offset <strong>{settings.midiOffsetMs} ms</strong></span>
+                    <input type="range" min="-1000" max="1000" step="10" value={settings.midiOffsetMs} onChange={(e) => handleSettingsChange({ midiOffsetMs: parseInt(e.target.value) })} />
+                  </div>
+                  <div className="control-row">
+                    <span style={{ display: 'flex', justifyContent: 'space-between' }}>Audio Offset <strong>{settings.audioOffsetMs} ms</strong></span>
+                    <input type="range" min="-2000" max="2000" step="10" value={settings.audioOffsetMs} onChange={(e) => handleSettingsChange({ audioOffsetMs: parseInt(e.target.value) })} />
+                  </div>
+                </div>
+              )}
+            </div>
 
-        <div className="section-label">Bloom</div>
-        <div className="control-row" style={{ marginBottom: '4px' }}>
-          <span style={{ display: 'flex', justifyContent: 'space-between' }}>Threshold <strong>{settings.bloomThreshold}</strong></span>
-          <input type="range" min="0.0" max="1.0" step="0.05" value={settings.bloomThreshold} onChange={(e) => handleSettingsChange({ bloomThreshold: parseFloat(e.target.value) })} />
-        </div>
+            {/* Accordion: Bloom */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('generalBloom')}>
+                <span>Glow & Bloom</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.generalBloom ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.generalBloom && (
+                <div style={{ padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <div className="control-row">
+                    <span style={{ display: 'flex', justifyContent: 'space-between' }}>Threshold <strong>{settings.bloomThreshold}</strong></span>
+                    <input type="range" min="0.0" max="1.0" step="0.05" value={settings.bloomThreshold} onChange={(e) => handleSettingsChange({ bloomThreshold: parseFloat(e.target.value) })} />
+                  </div>
+                </div>
+              )}
+            </div>
 
-        <div className="divider" />
-
-        <div className="section-label">Piano Colors</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '4px' }}>
-          <div className="color-row">White Keys<input type="color" value={settings.pianoWhite} onChange={(e) => handleSettingsChange({ pianoWhite: e.target.value })} /></div>
-          <div className="color-row">Black Keys<input type="color" value={settings.pianoBlack} onChange={(e) => handleSettingsChange({ pianoBlack: e.target.value })} /></div>
-        </div>
-
-        <div className="divider" />
-
-        <div className="section-label">Notes & FX</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '8px' }}>
-          <div className="color-row">Background<input type="color" value={settings.bg} onChange={(e) => handleSettingsChange({ bg: e.target.value })} /></div>
-          <div className="color-row">Falling Notes<input type="color" value={settings.fallingNotes} onChange={(e) => handleSettingsChange({ fallingNotes: e.target.value, rainbowKeys: false })} /></div>
-          <div className="color-row">Hit Particles<input type="color" value={settings.hitParticles} onChange={(e) => handleSettingsChange({ hitParticles: e.target.value, useNoteColorForParticles: false, rainbowKeys: false })} /></div>
-          <div className="color-row">Aura Particles<input type="color" value={settings.envParticles} onChange={(e) => handleSettingsChange({ envParticles: e.target.value })} /></div>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '4px' }}>
-          <label className="check-row"><input type="checkbox" checked={settings.useNoteColorForParticles} onChange={(e) => handleSettingsChange({ useNoteColorForParticles: e.target.checked })} />Match particles to note color</label>
-          <label className="check-row" style={{ background: 'rgba(167, 139, 250, 0.08)', padding: '7px 8px', borderRadius: '8px', border: '1px solid rgba(167, 139, 250, 0.15)' }}><input type="checkbox" checked={settings.matchKeyFlashToFallingNote} onChange={(e) => handleSettingsChange({ matchKeyFlashToFallingNote: e.target.checked })} />Match key glow to note color</label>
-          <label className="check-row"><input type="checkbox" checked={settings.rainbowKeys} onChange={(e) => handleSettingsChange({ rainbowKeys: e.target.checked })} />Rainbow pitch spectrum</label>
-        </div>
-
-        <div className="divider" />
-
-        <div className="section-label">Aura Particles</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '4px' }}>
-          <label className="check-row"><input type="checkbox" checked={settings.showEnvParticles} onChange={(e) => handleSettingsChange({ showEnvParticles: e.target.checked })} />Show ambient aura</label>
-          <div className="control-row">Motion Style
-            <select value={settings.envMotionStyle} onChange={(e) => handleSettingsChange({ envMotionStyle: e.target.value })}>
-              <option value="float" style={{ background: '#111' }}>Upward Float</option>
-              <option value="swirl" style={{ background: '#111' }}>Orbiting Swirl</option>
-              <option value="fountain" style={{ background: '#111' }}>Fountain Spray</option>
-              <option value="vortex" style={{ background: '#111' }}>Spiral Vortex</option>
-            </select>
           </div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Amount <strong>{settings.envParticleCount}</strong></span><input type="range" min="500" max="8000" step="250" value={settings.envParticleCount} onChange={(e) => handleSettingsChange({ envParticleCount: parseInt(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Speed <strong>{settings.envSpeed}</strong></span><input type="range" min="0.1" max="3.0" step="0.1" value={settings.envSpeed} onChange={(e) => handleSettingsChange({ envSpeed: parseFloat(e.target.value) })} /></div>
-        </div>
+        )}
 
-        <div className="divider" />
+        {/* TAB 2: THEME & COLORS */}
+        {activeTab === 'theme' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            
+            {/* Accordion: Preset Themes */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('themePresets')}>
+                <span>Preset Themes</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.themePresets ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.themePresets && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', padding: '10px 4px 4px 4px', maxHeight: '220px', overflowY: 'auto', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  {Object.keys(THEMES).map((key) => (
+                    <button key={key} onClick={() => applyPresetTheme(key)} className="glass-button" style={{ padding: '8px', borderRadius: '8px', fontSize: '11px', fontWeight: 550, cursor: 'pointer' }}>{THEMES[key].name}</button>
+                  ))}
+                </div>
+              )}
+            </div>
 
-        <div className="section-label">Hit Explosions</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <label className="check-row"><input type="checkbox" checked={settings.showHitParticles} onChange={(e) => handleSettingsChange({ showHitParticles: e.target.checked })} />Enable impact sparks</label>
-          <div className="control-row">Impact Style
-            <select value={settings.hitParticleStyle} onChange={(e) => handleSettingsChange({ hitParticleStyle: e.target.value })}>
-              <option value="burst" style={{ background: '#111' }}>Radial Burst</option>
-              <option value="fountain" style={{ background: '#111' }}>Vertical Fountain</option>
-              <option value="sparkle" style={{ background: '#111' }}>Ambient Sparkle</option>
-              <option value="rings" style={{ background: '#111' }}>Shockwave Ring</option>
-              <option value="flame" style={{ background: '#111' }}>Flame Jets</option>
-            </select>
+            {/* Accordion: Piano Keys */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('themeColors')}>
+                <span>Piano Key Colors</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.themeColors ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.themeColors && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <div className="color-row">White Keys<input type="color" value={settings.pianoWhite} onChange={(e) => handleSettingsChange({ pianoWhite: e.target.value })} /></div>
+                  <div className="color-row">Black Keys<input type="color" value={settings.pianoBlack} onChange={(e) => handleSettingsChange({ pianoBlack: e.target.value })} /></div>
+                </div>
+              )}
+            </div>
+
+            {/* Accordion: Notes & Elements */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('themeNotes')}>
+                <span>Notes & Lighting</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.themeNotes ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.themeNotes && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <div className="color-row">Background<input type="color" value={settings.bg} onChange={(e) => handleSettingsChange({ bg: e.target.value })} /></div>
+                  <div className="color-row">Falling Notes<input type="color" value={settings.fallingNotes} onChange={(e) => handleSettingsChange({ fallingNotes: e.target.value, rainbowKeys: false })} /></div>
+                  <div className="color-row">Hit Sparks<input type="color" value={settings.hitParticles} onChange={(e) => handleSettingsChange({ hitParticles: e.target.value, useNoteColorForParticles: false, rainbowKeys: false })} /></div>
+                  <div className="color-row">Ambient Aura<input type="color" value={settings.envParticles} onChange={(e) => handleSettingsChange({ envParticles: e.target.value })} /></div>
+                  
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '4px' }}>
+                    <label className="check-row"><input type="checkbox" checked={settings.useNoteColorForParticles} onChange={(e) => handleSettingsChange({ useNoteColorForParticles: e.target.checked })} />Match particles to note color</label>
+                    <label className="check-row" style={{ background: 'rgba(167, 139, 250, 0.08)', padding: '7px 8px', borderRadius: '8px', border: '1px solid rgba(167, 139, 250, 0.15)' }}><input type="checkbox" checked={settings.matchKeyFlashToFallingNote} onChange={(e) => handleSettingsChange({ matchKeyFlashToFallingNote: e.target.checked })} />Match key glow to note color</label>
+                    <label className="check-row"><input type="checkbox" checked={settings.rainbowKeys} onChange={(e) => handleSettingsChange({ rainbowKeys: e.target.checked })} />Rainbow pitch spectrum</label>
+                  </div>
+                </div>
+              )}
+            </div>
+
           </div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Count <strong>{settings.particleCount}</strong></span><input type="range" min="5" max="100" value={settings.particleCount} onChange={(e) => handleSettingsChange({ particleCount: parseInt(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Size <strong>{settings.baseParticleSize}</strong></span><input type="range" min="0.5" max="5.0" step="0.1" value={settings.baseParticleSize} onChange={(e) => handleSettingsChange({ baseParticleSize: parseFloat(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Radius <strong>{settings.burstRadius}</strong></span><input type="range" min="0.1" max="2.0" step="0.1" value={settings.burstRadius} onChange={(e) => handleSettingsChange({ burstRadius: parseFloat(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Velocity <strong>{settings.burstSpeed}</strong></span><input type="range" min="0.05" max="1.5" step="0.05" value={settings.burstSpeed} onChange={(e) => handleSettingsChange({ burstSpeed: parseFloat(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Gravity <strong>{settings.gravity}</strong></span><input type="range" min="-0.2" max="0.2" step="0.01" value={settings.gravity} onChange={(e) => handleSettingsChange({ gravity: parseFloat(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Drag <strong>{settings.drag}</strong></span><input type="range" min="0.80" max="0.99" step="0.01" value={settings.drag} onChange={(e) => handleSettingsChange({ drag: parseFloat(e.target.value) })} /></div>
-          <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Fade Speed <strong>{settings.fadeSpeed}</strong></span><input type="range" min="0.2" max="3.0" step="0.1" value={settings.fadeSpeed} onChange={(e) => handleSettingsChange({ fadeSpeed: parseFloat(e.target.value) })} /></div>
-        </div>
+        )}
+
+        {/* TAB 3: PARTICLES */}
+        {activeTab === 'particles' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            
+            {/* Accordion: Ambient Aura */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('particlesAura')}>
+                <span>Ambient Aura Particles</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.particlesAura ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.particlesAura && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <label className="check-row"><input type="checkbox" checked={settings.showEnvParticles} onChange={(e) => handleSettingsChange({ showEnvParticles: e.target.checked })} />Show ambient aura</label>
+                  <div className="control-row">Motion Style
+                    <select value={settings.envMotionStyle} onChange={(e) => handleSettingsChange({ envMotionStyle: e.target.value })}>
+                      <option value="float" style={{ background: '#111' }}>Upward Float</option>
+                      <option value="swirl" style={{ background: '#111' }}>Orbiting Swirl</option>
+                      <option value="fountain" style={{ background: '#111' }}>Fountain Spray</option>
+                      <option value="vortex" style={{ background: '#111' }}>Spiral Vortex</option>
+                    </select>
+                  </div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Amount <strong>{settings.envParticleCount}</strong></span><input type="range" min="500" max="8000" step="250" value={settings.envParticleCount} onChange={(e) => handleSettingsChange({ envParticleCount: parseInt(e.target.value) })} /></div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Speed <strong>{settings.envSpeed}</strong></span><input type="range" min="0.1" max="3.0" step="0.1" value={settings.envSpeed} onChange={(e) => handleSettingsChange({ envSpeed: parseFloat(e.target.value) })} /></div>
+                </div>
+              )}
+            </div>
+
+            {/* Accordion: Hit Explosions */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('particlesHit')}>
+                <span>Hit Explosions</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.particlesHit ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.particlesHit && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <label className="check-row"><input type="checkbox" checked={settings.showHitParticles} onChange={(e) => handleSettingsChange({ showHitParticles: e.target.checked })} />Enable impact sparks</label>
+                  <div className="control-row">Impact Style
+                    <select value={settings.hitParticleStyle} onChange={(e) => handleSettingsChange({ hitParticleStyle: e.target.value })}>
+                      <option value="burst" style={{ background: '#111' }}>Radial Burst</option>
+                      <option value="fountain" style={{ background: '#111' }}>Vertical Fountain</option>
+                      <option value="sparkle" style={{ background: '#111' }}>Ambient Sparkle</option>
+                      <option value="rings" style={{ background: '#111' }}>Shockwave Ring</option>
+                      <option value="flame" style={{ background: '#111' }}>Flame Jets</option>
+                    </select>
+                  </div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Count <strong>{settings.particleCount}</strong></span><input type="range" min="5" max="100" value={settings.particleCount} onChange={(e) => handleSettingsChange({ particleCount: parseInt(e.target.value) })} /></div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Size <strong>{settings.baseParticleSize}</strong></span><input type="range" min="0.5" max="5.0" step="0.1" value={settings.baseParticleSize} onChange={(e) => handleSettingsChange({ baseParticleSize: parseFloat(e.target.value) })} /></div>
+                </div>
+              )}
+            </div>
+
+            {/* Accordion: Advanced Physics */}
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('particlesAdvancedPhysics')} style={{ borderColor: 'rgba(167, 139, 250, 0.4)' }}>
+                <span>Advanced Physics</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.particlesAdvancedPhysics ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.particlesAdvancedPhysics && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Radius <strong>{settings.burstRadius}</strong></span><input type="range" min="0.1" max="2.0" step="0.1" value={settings.burstRadius} onChange={(e) => handleSettingsChange({ burstRadius: parseFloat(e.target.value) })} /></div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Velocity <strong>{settings.burstSpeed}</strong></span><input type="range" min="0.05" max="1.5" step="0.05" value={settings.burstSpeed} onChange={(e) => handleSettingsChange({ burstSpeed: parseFloat(e.target.value) })} /></div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Gravity <strong>{settings.gravity}</strong></span><input type="range" min="-0.2" max="0.2" step="0.01" value={settings.gravity} onChange={(e) => handleSettingsChange({ gravity: parseFloat(e.target.value) })} /></div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Drag <strong>{settings.drag}</strong></span><input type="range" min="0.80" max="0.99" step="0.01" value={settings.drag} onChange={(e) => handleSettingsChange({ drag: parseFloat(e.target.value) })} /></div>
+                  <div className="control-row"><span style={{ display: 'flex', justifyContent: 'space-between' }}>Fade Speed <strong>{settings.fadeSpeed}</strong></span><input type="range" min="0.2" max="3.0" step="0.1" value={settings.fadeSpeed} onChange={(e) => handleSettingsChange({ fadeSpeed: parseFloat(e.target.value) })} /></div>
+                </div>
+              )}
+            </div>
+
+          </div>
+        )}
+
+        {/* TAB 4: EXPORT */}
+        {activeTab === 'export' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div>
+              <button className="section-header-btn" onClick={() => toggleAccordion('exportGeneral')}>
+                <span>Video Render Options</span>
+                <span style={{ fontSize: '10px', opacity: 0.6, display: 'inline-block', transition: 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: openAccordions.exportGeneral ? 'rotate(0deg)' : 'rotate(-180deg)' }}>▲</span>
+              </button>
+              {openAccordions.exportGeneral && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '10px 4px 4px 4px', animation: 'accordionIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                  <div className="control-row">
+                    <span>Resolution</span>
+                    <select
+                      value={exportSettings.resolution}
+                      onChange={(e) => setExportSettings((prev) => ({ ...prev, resolution: e.target.value }))}
+                    >
+                      {Object.keys(EXPORT_RESOLUTIONS).map((key) => (
+                        <option key={key} value={key} style={{ background: '#111' }}>
+                          {EXPORT_RESOLUTIONS[key].label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="control-row">
+                    <span>Frame Rate</span>
+                    <select
+                      value={exportSettings.fps}
+                      onChange={(e) => setExportSettings((prev) => ({ ...prev, fps: parseInt(e.target.value) }))}
+                    >
+                      {EXPORT_FRAMERATES.map((fps) => (
+                        <option key={fps} value={fps} style={{ background: '#111' }}>{fps} fps</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="control-row">
+                    <span>Quality Preset</span>
+                    <select
+                      value={exportSettings.quality}
+                      onChange={(e) => setExportSettings((prev) => ({ ...prev, quality: e.target.value }))}
+                    >
+                      {Object.keys(EXPORT_QUALITY_PRESETS).map((key) => (
+                        <option key={key} value={key} style={{ background: '#111' }}>
+                          {EXPORT_QUALITY_PRESETS[key].label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   );
